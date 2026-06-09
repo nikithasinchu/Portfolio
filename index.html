@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nikitha P — Software Developer</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #f0efe8;
+      line-height: 1.6;
+    }
+
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem;
+      border-bottom: 0.5px solid #2a2a2a;
+      background: #0f0f0f;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .nav-logo { font-size: 15px; font-weight: 500; color: #f0efe8; }
+    .nav-links { display: flex; gap: 1.25rem; }
+    .nav-links a { font-size: 13px; color: #888780; text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: #f0efe8; }
+
+    .hero-band {
+      background: #18152e;
+      padding: 4rem 2rem 3.5rem;
+      border-bottom: 0.5px solid #2e2a4a;
+    }
+    .hero-eyebrow {
+      font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase;
+      color: #AFA9EC; margin-bottom: 0.75rem;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #5DCAA5; display: inline-block; }
+    .hero-band h1 {
+      font-size: 46px; font-weight: 500; letter-spacing: -1.5px;
+      line-height: 1.08; color: #CECBF6; margin-bottom: 1rem;
+    }
+    .hero-band .tagline {
+      font-size: 16px; color: #AFA9EC; line-height: 1.7;
+      max-width: 560px; margin-bottom: 2rem;
+    }
+    .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cta-solid {
+      padding: 10px 20px; font-size: 14px; font-weight: 500;
+      background: #7F77DD; color: #f0efe8;
+      border: none; border-radius: 8px;
+      display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; cursor: pointer;
+    }
+    .cta-solid:hover { background: #534AB7; }
+    .cta-outline {
+      padding: 10px 20px; font-size: 14px;
+      background: transparent; color: #AFA9EC;
+      border: 1.5px solid #3C3489; border-radius: 8px;
+      display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; cursor: pointer;
+    }
+    .cta-outline:hover { background: #26215C; }
+
+    .stat-row { display: flex; gap: 1px; background: #2a2a2a; border-bottom: 0.5px solid #2a2a2a; }
+    .stat-box { flex: 1; padding: 1.25rem 1.5rem; background: #161616; }
+    .stat-num { font-size: 26px; font-weight: 500; color: #AFA9EC; }
+    .stat-lbl { font-size: 12px; color: #555450; margin-top: 2px; }
+
+    .section { padding: 3rem 2rem; border-top: 0.5px solid #222220; }
+    .sec-lbl {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em;
+      color: #555450; margin-bottom: 1.75rem;
+    }
+
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .proj-card {
+      border-radius: 12px; border: 0.5px solid #2a2a2a;
+      background: #161616; overflow: hidden; transition: border-color 0.15s;
+    }
+    .proj-card:hover { border-color: #444441; }
+    .proj-card-top {
+      padding: 1.25rem 1.25rem 1rem;
+      display: flex; align-items: flex-start; justify-content: space-between;
+    }
+    .proj-icon-wrap {
+      width: 40px; height: 40px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .proj-badge { font-size: 11px; padding: 3px 8px; border-radius: 100px; font-weight: 500; }
+    .proj-body { padding: 0 1.25rem 1.25rem; }
+    .proj-name { font-size: 15px; font-weight: 500; color: #f0efe8; margin-bottom: 6px; }
+    .proj-desc { font-size: 13px; color: #888780; line-height: 1.65; margin-bottom: 1rem; }
+    .proj-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .ptag { font-size: 11px; padding: 2px 8px; border-radius: 100px; font-weight: 500; }
+
+    .skills-band { background: #0d1f1a; padding: 3rem 2rem; border-top: 0.5px solid #1a3028; }
+    .skills-band .sec-lbl { color: #5DCAA5; }
+    .skills-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1.5rem; }
+    .sk-group-title {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: #9FE1CB; font-weight: 500; margin-bottom: 10px;
+    }
+    .sk-list { display: flex; flex-direction: column; gap: 7px; }
+    .sk-item { font-size: 14px; color: #5DCAA5; display: flex; align-items: center; gap: 7px; }
+    .sk-dot { width: 6px; height: 6px; border-radius: 50%; background: #1D9E75; flex-shrink: 0; }
+
+    .exp-block { display: flex; flex-direction: column; }
+    .exp-row { display: flex; gap: 1.5rem; padding: 1.25rem 0; border-bottom: 0.5px solid #222220; }
+    .exp-row:last-child { border-bottom: none; }
+    .exp-date { font-size: 12px; color: #555450; min-width: 80px; padding-top: 3px; }
+    .exp-title { font-size: 15px; font-weight: 500; color: #f0efe8; margin-bottom: 4px; }
+    .exp-org {
+      font-size: 12px; font-weight: 500; padding: 2px 8px;
+      border-radius: 100px; display: inline-block; margin-bottom: 6px;
+    }
+    .exp-desc { font-size: 13px; color: #888780; line-height: 1.65; }
+
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .cert-card {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 1rem; border-radius: 8px;
+      border: 0.5px solid #2a2a2a; background: #161616;
+    }
+    .cert-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; flex-shrink: 0;
+    }
+    .cert-name { font-size: 13px; font-weight: 500; color: #f0efe8; margin-bottom: 2px; }
+    .cert-issuer { font-size: 12px; color: #555450; }
+
+    .contact-band { background: #1f100a; padding: 3rem 2rem; border-top: 0.5px solid #3a1f10; }
+    .contact-band .sec-lbl { color: #F0997B; }
+    .contact-band p { font-size: 16px; color: #F5C4B3; line-height: 1.7; margin-bottom: 1.75rem; max-width: 480px; }
+    .contact-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cchip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 16px; border-radius: 8px;
+      font-size: 14px; font-weight: 500; text-decoration: none;
+      background: #D85A30; color: #fff; border: none; cursor: pointer;
+    }
+    .cchip:hover { background: #993C1D; }
+    .cchip-out {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 16px; border-radius: 8px;
+      font-size: 14px; font-weight: 500; text-decoration: none;
+      background: transparent; color: #F0997B; border: 1.5px solid #712B13;
+    }
+    .cchip-out:hover { background: #4A1B0C; }
+
+    footer {
+      padding: 1.5rem 2rem; border-top: 0.5px solid #222220; background: #0f0f0f;
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: #444441;
+    }
+
+    @media (max-width: 600px) {
+      .hero-band h1 { font-size: 32px; }
+      .stat-row { flex-wrap: wrap; }
+      .stat-box { min-width: 50%; }
+      .exp-row { flex-direction: column; gap: 4px; }
+      .exp-date { min-width: unset; }
+      nav, .hero-band, .section, .skills-band, .contact-band { padding-left: 1rem; padding-right: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Nikitha P</span>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero-band">
+  <p class="hero-eyebrow"><span class="live-dot"></span> Open to opportunities · Mysore, India</p>
+  <h1>Hi, I'm<br>Nikitha P.</h1>
+  <p class="tagline">Aspiring Software Developer and a recent Computer Science graduate building full-stack web apps and AI-powered systems. As a fresher, I have focused on turning theoretical concepts into real-world applications. I love tackling new challenges, writing clean code, collaborating in fast-paced environments, and always learning.</p>
+  <div class="hero-ctas">
+    <a href="mailto:nikithasinchu@gmail.com" class="cta-solid">
+      <i class="ti ti-mail"></i> Hire me
+    </a>
+    <a href="https://www.linkedin.com/in/nikitha-p2005" target="_blank" class="cta-outline">
+      <i class="ti ti-brand-linkedin"></i> LinkedIn
+    </a>
+  </div>
+</div>
+
+<div class="stat-row">
+  <div class="stat-box">
+    <div class="stat-num">8.99</div>
+    <div class="stat-lbl">CGPA at VTU</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">3</div>
+    <div class="stat-lbl">Academic projects</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">3</div>
+    <div class="stat-lbl">Certifications</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num">5+</div>
+    <div class="stat-lbl">Technologies</div>
+  </div>
+</div>
+
+<div class="section" id="projects">
+  <p class="sec-lbl">Projects</p>
+  <div class="proj-grid">
+
+    <div class="proj-card">
+      <div class="proj-card-top">
+        <div class="proj-icon-wrap" style="background:#0d1f1a;">
+          <i class="ti ti-map-pin" style="color:#5DCAA5;"></i>
+        </div>
+        <span class="proj-badge" style="background:#0d1f1a; color:#9FE1CB;">Dec 2024</span>
+      </div>
+      <div class="proj-body">
+        <p class="proj-name">Tourism Management System</p>
+        <p class="proj-desc">Web app for browsing tour packages, booking trips, and managing reservations — with a full admin panel.</p>
+        <div class="proj-tags">
+          <span class="ptag" style="background:#0d1f1a; color:#9FE1CB;">Java</span>
+          <span class="ptag" style="background:#0d1f1a; color:#9FE1CB;">MySQL</span>
+          <span class="ptag" style="background:#0d1f1a; color:#9FE1CB;">HTML/CSS</span>
+          <span class="ptag" style="background:#0d1f1a; color:#9FE1CB;">JavaScript</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-card-top">
+        <div class="proj-icon-wrap" style="background:#18152e;">
+          <i class="ti ti-eye" style="color:#AFA9EC;"></i>
+        </div>
+        <span class="proj-badge" style="background:#18152e; color:#CECBF6;">Jan 2026</span>
+      </div>
+      <div class="proj-body">
+        <p class="proj-name">Accident Detection from CCTV</p>
+        <p class="proj-desc">Deep learning system that detects road accidents in real-time from CCTV footage using DenseNet classification.</p>
+        <div class="proj-tags">
+          <span class="ptag" style="background:#18152e; color:#CECBF6;">TensorFlow</span>
+          <span class="ptag" style="background:#18152e; color:#CECBF6;">DenseNet</span>
+          <span class="ptag" style="background:#18152e; color:#CECBF6;">OpenCV</span>
+          <span class="ptag" style="background:#18152e; color:#CECBF6;">Java</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-card-top">
+        <div class="proj-icon-wrap" style="background:#1f100a;">
+          <i class="ti ti-tool" style="color:#F0997B;"></i>
+        </div>
+        <span class="proj-badge" style="background:#1f100a; color:#F5C4B3;">May 2026</span>
+      </div>
+      <div class="proj-body">
+        <p class="proj-name">Assetcare CLI</p>
+        <p class="proj-desc">Command-line system for tracking company assets, employee allocations, and full maintenance history.</p>
+        <div class="proj-tags">
+          <span class="ptag" style="background:#1f100a; color:#F5C4B3;">Java</span>
+          <span class="ptag" style="background:#1f100a; color:#F5C4B3;">MySQL</span>
+          <span class="ptag" style="background:#1f100a; color:#F5C4B3;">CLI</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="skills-band" id="skills">
+  <p class="sec-lbl">Skills</p>
+  <div class="skills-cols">
+    <div>
+      <p class="sk-group-title">Languages</p>
+      <div class="sk-list">
+        <span class="sk-item"><span class="sk-dot"></span>Python</span>
+        <span class="sk-item"><span class="sk-dot"></span>Java</span>
+        <span class="sk-item"><span class="sk-dot"></span>JavaScript</span>
+        <span class="sk-item"><span class="sk-dot"></span>SQL</span>
+      </div>
+    </div>
+    <div>
+      <p class="sk-group-title">Web</p>
+      <div class="sk-list">
+        <span class="sk-item"><span class="sk-dot"></span>HTML & CSS</span>
+        <span class="sk-item"><span class="sk-dot"></span>React.js</span>
+        <span class="sk-item"><span class="sk-dot"></span>Node.js</span>
+        <span class="sk-item"><span class="sk-dot"></span>REST APIs</span>
+      </div>
+    </div>
+    <div>
+      <p class="sk-group-title">Data & AI</p>
+      <div class="sk-list">
+        <span class="sk-item"><span class="sk-dot"></span>TensorFlow</span>
+        <span class="sk-item"><span class="sk-dot"></span>OpenCV</span>
+        <span class="sk-item"><span class="sk-dot"></span>MongoDB</span>
+        <span class="sk-item"><span class="sk-dot"></span>MySQL</span>
+      </div>
+    </div>
+    <div>
+      <p class="sk-group-title">Soft skills</p>
+      <div class="sk-list">
+        <span class="sk-item"><span class="sk-dot"></span>Communication</span>
+        <span class="sk-item"><span class="sk-dot"></span>Teamwork</span>
+        <span class="sk-item"><span class="sk-dot"></span>Time management</span>
+        <span class="sk-item"><span class="sk-dot"></span>Adaptability</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="experience">
+  <p class="sec-lbl">Experience & education</p>
+  <div class="exp-block">
+    <div class="exp-row">
+      <span class="exp-date">2024 – 2025</span>
+      <div>
+        <p class="exp-title">MERN Web Development Intern</p>
+        <span class="exp-org" style="background:#18152e; color:#AFA9EC;">ABC Technology</span>
+        <p class="exp-desc">Built full-stack apps with MongoDB, React.js, and Node.js. Developed REST APIs, managed databases, and integrated front-end and back-end systems.</p>
+      </div>
+    </div>
+    <div class="exp-row">
+      <span class="exp-date">2022 – 2026</span>
+      <div>
+        <p class="exp-title">B.E in Computer Science</p>
+        <span class="exp-org" style="background:#0d1f1a; color:#5DCAA5;">Visvesvaraya Technological University</span>
+        <p class="exp-desc">CGPA: 8.99 — Algorithms, databases, web development, and machine learning.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="sec-lbl">Certifications</p>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon" style="background:#1c1508;">
+        <i class="ti ti-certificate" style="color:#EF9F27;"></i>
+      </div>
+      <div>
+        <p class="cert-name">C Programming</p>
+        <p class="cert-issuer">QSpiders</p>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon" style="background:#18152e;">
+        <i class="ti ti-certificate" style="color:#AFA9EC;"></i>
+      </div>
+      <div>
+        <p class="cert-name">GenAI Powered Data Analytics</p>
+        <p class="cert-issuer">TATA · Forage</p>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon" style="background:#0d1f1a;">
+        <i class="ti ti-certificate" style="color:#5DCAA5;"></i>
+      </div>
+      <div>
+        <p class="cert-name">Introduction to Data Analytics</p>
+        <p class="cert-issuer">SimpliLearn</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-band" id="contact">
+  <p class="sec-lbl">Contact</p>
+  <p>I'm actively looking for entry-level software developer roles. Reach out — I'd love to connect.</p>
+  <div class="contact-links">
+    <a href="mailto:nikithasinchu@gmail.com" class="cchip">
+      <i class="ti ti-mail"></i> Email me
+    </a>
+    <a href="https://www.linkedin.com/in/nikitha-p2005" target="_blank" class="cchip-out">
+      <i class="ti ti-brand-linkedin"></i> LinkedIn
+    </a>
+    <a href="tel:8317353657" class="cchip-out">
+      <i class="ti ti-phone"></i> Call
+    </a>
+  </div>
+</div>
+
+<footer>
+  <span>Nikitha P · Software Developer · Mysore, India</span>
+  <span>2026</span>
+</footer>
+
+</body>
+</html> 
